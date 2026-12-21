@@ -1,5 +1,7 @@
 # Model and training
 
+This page covers the reconstruction model (v0.1.0). See the [main guide](../README.md) for the current estimator.
+
 ## Forward model
 
 Each mock spectrum is the sum of a broadened host-galaxy spectrum and an AGN

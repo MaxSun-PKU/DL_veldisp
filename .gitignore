@@ -26,8 +26,7 @@ env/
 /reference/*.pdf
 /scripts/fe_template/
 
-# Superseded prototype modules. The public pipeline uses data_loader_v2.py and
-# physmodel.py.
+# Superseded prototype modules for the reconstruction model.
 /data_loader.py
 /model.py
 
@@ -44,3 +43,10 @@ env/
 !artifacts/reference_model/*.h5
 !artifacts/reference_model/*.json
 !notebooks/*.ipynb
+
+!dl_veldisp/examples/example.fits
+/build/
+/dist/
+*.egg-info/
+*.pt
+!dl_veldisp/weights/*.pt

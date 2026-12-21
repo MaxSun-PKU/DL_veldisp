@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying paper and this repository."
-title: "DL_veldisp: stellar velocity dispersions of quasar host galaxies"
+title: "DL_veldisp: stellar velocity dispersions of AGN host galaxies"
 type: software
 authors:
   - family-names: Sun
@@ -16,5 +16,5 @@ authors:
     given-names: Yang
     orcid: "https://orcid.org/0009-0005-5466-5977"
 repository-code: "https://github.com/MaxSun-PKU/DL_veldisp"
-version: 0.1.0
-date-released: 2026-09-07
+version: 0.2.0
+date-released: 2026-12-21

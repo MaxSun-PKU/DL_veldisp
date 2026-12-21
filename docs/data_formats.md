@@ -1,5 +1,7 @@
 # Data formats
 
+This page covers the reconstruction model (v0.1.0). See the [main guide](../README.md) for the current estimator.
+
 ## Observed SDSS spectra
 
 `scripts/infer_sdss_quasar_sigma.py` reads SDSS, BOSS, and eBOSS `spec*.fits`

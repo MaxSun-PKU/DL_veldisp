@@ -1,5 +1,7 @@
 # Scientific scope and limitations
 
+This page covers the reconstruction model (v0.1.0). See the [main guide](../README.md) for the current estimator.
+
 ## Reference validation
 
 The reference network was trained on 220,000 SDSS-like mock spectra over

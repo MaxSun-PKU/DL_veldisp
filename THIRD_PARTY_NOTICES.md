@@ -3,6 +3,20 @@
 This repository includes or downloads spectral templates and survey data that
 should be cited separately from the `DL_veldisp` source code.
 
+## E-MILES and the profile estimator
+
+The profile estimator builds its stellar templates locally from
+[spectra_emiles_9.0.npz](https://github.com/micappe/ppxf_data/tree/ee81d141a350a852833948a68af9ca194cde2e8e).
+Please credit [Vazdekis et al. (2016)](https://doi.org/10.1093/mnras/stw2231)
+and follow the [provider's guidance](https://github.com/micappe/ppxf_data).
+The E-MILES spectra are obtained separately. The analytic FITS file used
+in the tutorial is generated from the equations in examples/make_sdss_example.py.
+
+The published model parameters include window weights and basis functions
+learned from training spectra. The package contains no observed SDSS spectra.
+The following template and FSPS requirements apply to the earlier
+reconstruction workflow.
+
 ## Fe II templates
 
 - `scripts/park_template.txt` represents the optical Fe II template described

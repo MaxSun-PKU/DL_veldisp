@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dl-veldisp"
+version = "0.2.0"
+description = "Measure stellar velocity dispersions in SDSS spectra of broad-line AGNs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Shengxiu Sun"}, {name = "Linhua Jiang"}, {name = "Sarah E. I. Bosman"}, {name = "Yang Cheng"}]
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2", "astropy>=5", "torch>=2.3.1", "threadpoolctl>=3"]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4", "ipykernel>=6", "matplotlib>=3.7", "nbclient>=0.9", "nbformat>=5.10"]
+
+[project.urls]
+Source = "https://github.com/MaxSun-PKU/DL_veldisp"
+Issues = "https://github.com/MaxSun-PKU/DL_veldisp/issues"
+
+[project.scripts]
+dl-veldisp = "dl_veldisp.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dl_veldisp*"]
+
+[tool.setuptools.package-data]
+dl_veldisp = ["checksums.json", "_engine/*.npz", "weights/*.pt", "weights/*.npz", "weights/*.json", "examples/*.fits", "examples/*.csv", "examples/*.json"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 96
