@@ -29,6 +29,7 @@ jobs:
       - name: Check the installed estimator outside the source directory
         run: |
           cd "$RUNNER_TEMP"
+          DL_VELDISP_OFFLINE=1 python -m dl_veldisp paper
           python -m dl_veldisp prepare
           DL_VELDISP_OFFLINE=1 dl-veldisp check
           DL_VELDISP_OFFLINE=1 python -m dl_veldisp.training --demo --epochs 2 --output demo.pt

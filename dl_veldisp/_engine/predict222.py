@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from ..calibration import attach
 from . import data17, relpredict, widthmodel, xmix
 from . import xinterval as it
 from . import xpredict as xp
@@ -119,6 +120,9 @@ def measure_many(requests, allow_extrapolation=False, quantiles=False, reference
             "redshift": z,
             "status": "unsupported",
             "outside_training_redshift": outside,
+            "within_application_redshift": 0.01 <= z <= 0.055,
+            "strict20": False,
+            "quality_reason": "unsupported",
         }
         if v["supported"]:
             idx.append(len(rows))
@@ -135,6 +139,10 @@ def measure_many(requests, allow_extrapolation=False, quantiles=False, reference
             continue
         row.update({k: v[j].item() for k, v in t.items()})
         row["status"] = "extrapolation" if row["outside_training_redshift"] else "measured"
+        if row["status"] == "measured":
+            attach(row, requests[i][0], inputs[j], q[j], xp.GRID)
+        else:
+            row["quality_reason"] = "extrapolation"
         if quantiles:
             row.update(
                 probability=xp.GRID.tolist(),

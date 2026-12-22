@@ -24,6 +24,7 @@ def model_info():
     row = json.loads((HERE / "weights/parameters.json").read_text())
     return {
         "name": row["model"],
+        "calibration": "local64-keck89-v1",
         "networks": len(list((HERE / "weights").glob("*.pt"))),
         "windows": 14 if row["model"].endswith("-Ha") else 12,
     }
@@ -62,8 +63,8 @@ def _runtime():
 def measure(path, z, *, quantiles=False, reference_error=None, allow_extrapolation=False):
     """Measure one observed-frame SDSS spectrum, given its systemic redshift.
 
-    Check the status before reading sigma_star. The internal and transfer
-    intervals refer to different error models. Supply reference_error only
+    For a measured spectrum, use sx_cal (dex) and strict20 for the paper cuts.
+    The internal and transfer quantiles remain available as diagnostics. Supply reference_error only
     when comparing with a separate measurement of known formal uncertainty.
     """
     return measure_many(
@@ -134,6 +135,26 @@ def self_test():
         raise RuntimeError("Example spectrum was rejected")
     for key, value in expected.items():
         # Template interpolation, NNLS and BLAS can differ slightly by platform.
-        if abs(row[key] - value) > (0 if key == "nwin" else 0.15) or not np.isfinite(row[key]):
+        tolerance = {"nwin": 0, "clean_n": 0, "sx_cal": 0.003, "fractional_error": 0.007}.get(
+            key, 0.15
+        )
+        if abs(row[key] - value) > tolerance or not np.isfinite(row[key]):
             raise ValueError(f"Example {key} = {row[key]:.5f}, expected {value:.5f}")
-    return {key: row[key] for key in ("file", "status", "sigma_star", "q16", "q84", "nwin")}
+    if row["strict20"] or row["quality_reason"] != "unknown_plate":
+        raise ValueError("Synthetic example should fail the plate quality requirement")
+    return {
+        key: row[key]
+        for key in (
+            "file",
+            "status",
+            "sigma_star",
+            "q16",
+            "q84",
+            "nwin",
+            "sx_cal",
+            "fractional_error",
+            "clean_n",
+            "strict20",
+            "quality_reason",
+        )
+    }

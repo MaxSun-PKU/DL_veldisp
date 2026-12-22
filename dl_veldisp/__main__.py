@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 
-from . import __version__, example_file, measure, measure_many, prepare, self_test
+from . import __version__, example_file, measure, measure_many, paper_fits, prepare, self_test
 
 
 def _write(rows, path):
@@ -38,6 +38,7 @@ def main(argv=None):
     cmd = parser.add_subparsers(dest="command", required=True)
     p = cmd.add_parser("prepare", help="Build the stellar template library from E-MILES")
     p.add_argument("--emiles", type=Path, help="Local spectra_emiles_9.0.npz file")
+    cmd.add_parser("paper", help="Recalculate calibrated errors, membership and unbinned fits")
     cmd.add_parser("demo", help="Measure the included synthetic spectrum")
     cmd.add_parser("check", help="Verify a reference measurement and its intervals")
     fit = cmd.add_parser("measure", help="Measure a single COADD spectrum")
@@ -62,6 +63,8 @@ def main(argv=None):
     try:
         if args.command == "prepare":
             print(prepare(args.emiles))
+        elif args.command == "paper":
+            _write(paper_fits(), None)
         elif args.command == "demo":
             _write([measure(example_file(), 0.08)], None)
         elif args.command == "check":
